@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Private, on-device posture and screen-distance monitor for your webcam.">
+<title>Home | PostureAI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5' r='3' fill='%231f5fd1'/%3E%3Cpath d='M12 9v13' stroke='%231f5fd1' stroke-width='2' stroke-dasharray='2 2.5'/%3E%3Cpath d='M6 12h12' stroke='%231f5fd1' stroke-width='2'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('postureai-theme');document.documentElement.dataset.theme=(t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Know how you sit while you work.</h1>
+      <p class="lead">PostureAI uses your webcam to watch your posture and how close you are to the screen, then nudges you when a slouch or a long stretch without a break goes on too long. The analysis happens on your device.</p>
+      <div class="row">
+        <a class="btn primary large" href="dashboard.html">Start monitoring</a>
+        <a class="btn large" href="settings.html">Calibrate distance</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 240 300" role="img" aria-label="Side view of a seated person with a vertical line through ear, shoulder and hip">
+      <line x1="120" y1="10" x2="120" y2="290" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 6"/>
+      <circle cx="120" cy="52" r="26" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M120 78 L120 128 C120 150 120 172 120 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M120 200 L190 200 L190 270" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M120 128 L160 160 L190 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="var(--accent)"><circle cx="120" cy="52" r="5"/><circle cx="120" cy="128" r="5"/><circle cx="120" cy="200" r="5"/></g>
+      <g fill="currentColor" font-size="13" font-family="inherit"><text x="30" y="56">ear</text><text x="30" y="132">shoulder</text><text x="30" y="204">hip</text></g>
+    </svg>
+  </section>
+
+  <section class="section">
+    <h2>What it keeps an eye on</h2>
+    <div class="grid cols-3">
+      <div class="card"><h3>Posture</h3><p class="muted">Shoulder level, head position over the shoulders, and upper-body lean, smoothed over several seconds so one odd frame never raises an alarm.</p></div>
+      <div class="card"><h3>Screen distance</h3><p class="muted">Face size tells it whether you are too close, comfortable or too far. Calibrate once and it can also show centimetres.</p></div>
+      <div class="card"><h3>Breaks and history</h3><p class="muted">Break reminders, a log of each session, and simple charts that show how your habits change over the week.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>How to get started</h2>
+    <ol class="steps">
+      <li><h3>Place your camera</h3><p class="muted">Face the camera so both shoulders and both ears are visible. Good, even light helps.</p></li>
+      <li><h3>Calibrate your distance (optional)</h3><p class="muted">In Settings, sit at a comfortable distance, enter how far you are from the screen, and capture your reference.</p></li>
+      <li><h3>Start monitoring</h3><p class="muted">Open the Dashboard and press Start. Press Stop at any time and the camera turns off.</p></li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <h2>Your camera stays yours</h2>
+      <ul class="privacy-list">
+        <li>Video is analysed in your browser. Camera frames are never uploaded and never saved.</li>
+        <li>Only numbers about each session (time in each posture, warnings, breaks) are stored, in this browser on this device.</li>
+        <li>The camera runs only while you are monitoring, and a status badge shows when it is on.</li>
+        <li>Your browser asks for camera permission, and camera access needs HTTPS (or localhost).</li>
+        <li>You can export or delete all stored data in Settings.</li>
+      </ul>
+    </div>
+    <p class="notice" style="margin-top:16px">PostureAI estimates posture from a flat camera image. It is a self-awareness aid and not a medical device, so it cannot diagnose or treat anything. See your doctor or physiotherapist if you have pain.</p>
+  </section>
+</main>
+<script type="module">import { initShell } from "./js/app.js"; initShell("index");</script>
+</body>
+</html>

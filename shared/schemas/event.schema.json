@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "required": ["session_id", "type", "time", "message"],
+  "properties": {
+    "session_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "type": { "type": "string", "enum": ["poor_posture", "distance", "break"] },
+    "time": { "type": "string", "maxLength": 40 },
+    "message": { "type": "string", "maxLength": 300 }
+  }
+}

@@ -1,0 +1,939 @@
+{
+  "description": "Shared test vectors: the Python and JavaScript implementations must both match.",
+  "posture": [
+    {
+      "name": "upright, level shoulders",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "good",
+        "issues": [],
+        "metrics": {
+          "shoulder_tilt_deg": 0.0,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.5,
+          "torso_inclination_deg": null
+        }
+      }
+    },
+    {
+      "name": "upright on a 16:9 frame",
+      "aspect": 1.777778,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.4,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.6,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.45,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.55,
+          "y": 0.55,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "good",
+        "issues": [],
+        "metrics": {
+          "shoulder_tilt_deg": 0.0,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.4219,
+          "torso_inclination_deg": null
+        }
+      }
+    },
+    {
+      "name": "shoulders tilted about 7 degrees",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.737,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "needs_adjustment",
+        "issues": [
+          "shoulder_tilt"
+        ],
+        "metrics": {
+          "shoulder_tilt_deg": 7.031,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.5574,
+          "torso_inclination_deg": null
+        }
+      }
+    },
+    {
+      "name": "shoulders tilted about 15 degrees",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.78,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "poor",
+        "issues": [
+          "shoulder_tilt"
+        ],
+        "metrics": {
+          "shoulder_tilt_deg": 14.9314,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.6119,
+          "torso_inclination_deg": null
+        }
+      }
+    },
+    {
+      "name": "head sunk toward shoulders",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.66,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.66,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "poor",
+        "issues": [
+          "head_drop"
+        ],
+        "metrics": {
+          "shoulder_tilt_deg": 0.0,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.1333,
+          "torso_inclination_deg": null
+        }
+      }
+    },
+    {
+      "name": "head leaning sideways",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.53,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.67,
+          "y": 0.55,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "poor",
+        "issues": [
+          "neck_inclination"
+        ],
+        "metrics": {
+          "shoulder_tilt_deg": 0.0,
+          "neck_inclination_deg": 33.6901,
+          "head_drop_ratio": 0.5,
+          "torso_inclination_deg": null
+        }
+      }
+    },
+    {
+      "name": "torso leaning about 16 degrees",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "left_hip": {
+          "x": 0.34,
+          "y": 0.98,
+          "visibility": 0.99
+        },
+        "right_hip": {
+          "x": 0.5,
+          "y": 0.98,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "needs_adjustment",
+        "issues": [
+          "torso_inclination"
+        ],
+        "metrics": {
+          "shoulder_tilt_deg": 0.0,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.5,
+          "torso_inclination_deg": 15.9454
+        }
+      }
+    },
+    {
+      "name": "torso leaning about 23 degrees",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "left_hip": {
+          "x": 0.28,
+          "y": 0.98,
+          "visibility": 0.99
+        },
+        "right_hip": {
+          "x": 0.48,
+          "y": 0.98,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "poor",
+        "issues": [
+          "torso_inclination"
+        ],
+        "metrics": {
+          "shoulder_tilt_deg": 0.0,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.5,
+          "torso_inclination_deg": 23.1986
+        }
+      }
+    },
+    {
+      "name": "hips present but upright",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "left_hip": {
+          "x": 0.4,
+          "y": 0.98,
+          "visibility": 0.99
+        },
+        "right_hip": {
+          "x": 0.6,
+          "y": 0.98,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "good",
+        "issues": [],
+        "metrics": {
+          "shoulder_tilt_deg": 0.0,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.5,
+          "torso_inclination_deg": 0.0
+        }
+      }
+    },
+    {
+      "name": "hips hidden (low visibility) are ignored",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "left_hip": {
+          "x": 0.1,
+          "y": 0.98,
+          "visibility": 0.1
+        },
+        "right_hip": {
+          "x": 0.9,
+          "y": 0.98,
+          "visibility": 0.1
+        }
+      },
+      "expected": {
+        "label": "good",
+        "issues": [],
+        "metrics": {
+          "shoulder_tilt_deg": 0.0,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.5,
+          "torso_inclination_deg": null
+        }
+      }
+    },
+    {
+      "name": "one ear hidden: neck angle skipped",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.1
+        }
+      },
+      "expected": {
+        "label": "good",
+        "issues": [],
+        "metrics": {
+          "shoulder_tilt_deg": 0.0,
+          "neck_inclination_deg": null,
+          "head_drop_ratio": 0.5,
+          "torso_inclination_deg": null
+        }
+      }
+    },
+    {
+      "name": "both ears hidden",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.1
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.1
+        }
+      },
+      "expected": {
+        "label": "not_detected",
+        "issues": [],
+        "metrics": null
+      }
+    },
+    {
+      "name": "left shoulder not visible",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.2
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "not_detected",
+        "issues": [],
+        "metrics": null
+      }
+    },
+    {
+      "name": "shoulders too close together (turned away)",
+      "aspect": 1.0,
+      "sensitivity": "normal",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.47,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.53,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "not_detected",
+        "issues": [],
+        "metrics": null
+      }
+    },
+    {
+      "name": "6 degree tilt is fine when relaxed",
+      "aspect": 1.0,
+      "sensitivity": "relaxed",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.7315,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "good",
+        "issues": [],
+        "metrics": {
+          "shoulder_tilt_deg": 5.9941,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.5495,
+          "torso_inclination_deg": null
+        }
+      }
+    },
+    {
+      "name": "7 degree tilt needs adjustment when strict",
+      "aspect": 1.0,
+      "sensitivity": "strict",
+      "landmarks": {
+        "nose": {
+          "x": 0.5,
+          "y": 0.45,
+          "visibility": 0.99
+        },
+        "left_shoulder": {
+          "x": 0.35,
+          "y": 0.7,
+          "visibility": 0.99
+        },
+        "right_shoulder": {
+          "x": 0.65,
+          "y": 0.737,
+          "visibility": 0.99
+        },
+        "left_ear": {
+          "x": 0.43,
+          "y": 0.55,
+          "visibility": 0.99
+        },
+        "right_ear": {
+          "x": 0.57,
+          "y": 0.55,
+          "visibility": 0.99
+        }
+      },
+      "expected": {
+        "label": "needs_adjustment",
+        "issues": [
+          "shoulder_tilt"
+        ],
+        "metrics": {
+          "shoulder_tilt_deg": 7.031,
+          "neck_inclination_deg": 0.0,
+          "head_drop_ratio": 0.5574,
+          "torso_inclination_deg": null
+        }
+      }
+    }
+  ],
+  "distance": [
+    {
+      "name": "no face",
+      "face": null,
+      "calibration": null,
+      "expected": {
+        "status": "unable",
+        "distance_cm": null
+      }
+    },
+    {
+      "name": "tiny face",
+      "face": {
+        "width": 0.03,
+        "height": 0.039,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": false
+      },
+      "calibration": null,
+      "expected": {
+        "status": "unable",
+        "distance_cm": null
+      }
+    },
+    {
+      "name": "uncalibrated comfortable",
+      "face": {
+        "width": 0.25,
+        "height": 0.325,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": false
+      },
+      "calibration": null,
+      "expected": {
+        "status": "comfortable",
+        "distance_cm": null
+      }
+    },
+    {
+      "name": "uncalibrated too close",
+      "face": {
+        "width": 0.4,
+        "height": 0.52,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": false
+      },
+      "calibration": null,
+      "expected": {
+        "status": "too_close",
+        "distance_cm": null
+      }
+    },
+    {
+      "name": "uncalibrated too far",
+      "face": {
+        "width": 0.1,
+        "height": 0.13,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": false
+      },
+      "calibration": null,
+      "expected": {
+        "status": "too_far",
+        "distance_cm": null
+      }
+    },
+    {
+      "name": "clipped but already too close",
+      "face": {
+        "width": 0.45,
+        "height": 0.5850000000000001,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": true
+      },
+      "calibration": null,
+      "expected": {
+        "status": "too_close",
+        "distance_cm": null
+      }
+    },
+    {
+      "name": "clipped and not too close",
+      "face": {
+        "width": 0.25,
+        "height": 0.325,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": true
+      },
+      "calibration": null,
+      "expected": {
+        "status": "unable",
+        "distance_cm": null
+      }
+    },
+    {
+      "name": "calibrated at reference",
+      "face": {
+        "width": 0.25,
+        "height": 0.325,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": false
+      },
+      "calibration": {
+        "reference_cm": 60,
+        "reference_face_width": 0.25,
+        "calibrated_at": "2026-01-01T00:00:00+00:00"
+      },
+      "expected": {
+        "status": "comfortable",
+        "distance_cm": 60.0
+      }
+    },
+    {
+      "name": "calibrated 75 cm",
+      "face": {
+        "width": 0.2,
+        "height": 0.26,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": false
+      },
+      "calibration": {
+        "reference_cm": 60,
+        "reference_face_width": 0.25,
+        "calibrated_at": "2026-01-01T00:00:00+00:00"
+      },
+      "expected": {
+        "status": "comfortable",
+        "distance_cm": 75.0
+      }
+    },
+    {
+      "name": "calibrated too close (30 cm)",
+      "face": {
+        "width": 0.5,
+        "height": 0.65,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": false
+      },
+      "calibration": {
+        "reference_cm": 60,
+        "reference_face_width": 0.25,
+        "calibrated_at": "2026-01-01T00:00:00+00:00"
+      },
+      "expected": {
+        "status": "too_close",
+        "distance_cm": 30.0
+      }
+    },
+    {
+      "name": "calibrated too far (100 cm)",
+      "face": {
+        "width": 0.15,
+        "height": 0.195,
+        "cx": 0.5,
+        "cy": 0.5,
+        "clipped": false
+      },
+      "calibration": {
+        "reference_cm": 60,
+        "reference_face_width": 0.25,
+        "calibrated_at": "2026-01-01T00:00:00+00:00"
+      },
+      "expected": {
+        "status": "too_far",
+        "distance_cm": 100.0
+      }
+    }
+  ],
+  "face_measure": [
+    {
+      "name": "centered face",
+      "points": [
+        [
+          0.4,
+          0.3
+        ],
+        [
+          0.6,
+          0.3
+        ],
+        [
+          0.5,
+          0.6
+        ]
+      ],
+      "expected": {
+        "width": 0.2,
+        "height": 0.3,
+        "clipped": false
+      }
+    },
+    {
+      "name": "face cut off at the left edge",
+      "points": [
+        [
+          -0.02,
+          0.3
+        ],
+        [
+          0.3,
+          0.3
+        ],
+        [
+          0.2,
+          0.6
+        ]
+      ],
+      "expected": {
+        "width": 0.32,
+        "height": 0.3,
+        "clipped": true
+      }
+    }
+  ]
+}

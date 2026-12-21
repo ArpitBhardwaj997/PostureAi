@@ -1,0 +1,12 @@
+# Desktop app + core
+# (mediapipe already depends on opencv-contrib-python; installing plain opencv-python too can clash)
+opencv-contrib-python>=4.8
+mediapipe>=0.10.14
+numpy>=1.24
+PySide6>=6.6
+# Optional local dev server for the web app (localhost only)
+fastapi>=0.110
+uvicorn>=0.27
+# Tests
+httpx>=0.26
+pytest>=8.0

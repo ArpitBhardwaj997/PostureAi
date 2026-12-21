@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "theme": { "type": "string", "enum": ["system", "light", "dark"] },
+    "posture_sensitivity": { "type": "string", "enum": ["relaxed", "normal", "strict"] },
+    "poor_posture_seconds": { "type": "integer", "minimum": 5, "maximum": 600 },
+    "distance_seconds": { "type": "integer", "minimum": 5, "maximum": 600 },
+    "cooldown_seconds": { "type": "integer", "minimum": 10, "maximum": 3600 },
+    "break_interval_minutes": { "type": "integer", "minimum": 5, "maximum": 240 },
+    "distance_min_cm": { "type": "number", "minimum": 20, "maximum": 100 },
+    "distance_max_cm": { "type": "number", "minimum": 40, "maximum": 200 },
+    "sound_enabled": { "type": "boolean" },
+    "notifications_enabled": { "type": "boolean" },
+    "mirror_preview": { "type": "boolean" },
+    "camera_device_id": { "type": ["string", "null"], "maxLength": 300 },
+    "camera_index": { "type": "integer", "minimum": 0, "maximum": 20 },
+    "calibration": {
+      "type": ["object", "null"],
+      "required": ["reference_cm", "reference_face_width", "calibrated_at"],
+      "properties": {
+        "reference_cm": { "type": "number", "minimum": 20, "maximum": 200 },
+        "reference_face_width": { "type": "number", "minimum": 0.02, "maximum": 1.5 },
+        "calibrated_at": { "type": "string", "maxLength": 40 }
+      }
+    }
+  }
+}

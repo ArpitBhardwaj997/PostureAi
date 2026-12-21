@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Previous monitoring sessions, with filtering and export.">
+<title>History | PostureAI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5' r='3' fill='%231f5fd1'/%3E%3Cpath d='M12 9v13' stroke='%231f5fd1' stroke-width='2' stroke-dasharray='2 2.5'/%3E%3Cpath d='M6 12h12' stroke='%231f5fd1' stroke-width='2'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('postureai-theme');document.documentElement.dataset.theme=(t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <div class="page-head"><h1 style="font-size:1.7rem">History</h1><p>Every monitoring session saved on this device.</p></div>
+  <section class="card">
+    <div class="row spread" style="align-items:flex-end">
+      <div class="row" style="align-items:flex-end">
+        <div class="field" style="margin:0"><label for="fromDate">From</label><input type="date" id="fromDate"></div>
+        <div class="field" style="margin:0"><label for="toDate">To</label><input type="date" id="toDate"></div>
+        <button class="btn" id="clearFilter" type="button">Clear dates</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="exportBtn" type="button">Export shown sessions</button>
+        <label class="btn" for="importFile" style="margin:0">Import JSON</label>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <div id="emptyState" class="empty" hidden>No sessions match. Run a monitoring session or change the dates.</div>
+    <div class="table-wrap" id="tableWrap">
+      <table>
+        <thead><tr><th>Started</th><th>Length</th><th>Good-posture share</th><th>Poor</th><th>Distance warnings</th><th>Breaks</th><th>Source</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card" id="detail" hidden>
+    <div class="row spread"><h2 id="detailTitle">Session details</h2>
+      <div class="row"><button class="btn small" id="exportOne" type="button">Export this session</button><button class="btn small danger" id="deleteOne" type="button">Delete</button></div></div>
+    <dl class="kv" id="detailBody"></dl>
+    <h3 style="margin-top:16px">Alerts in this session</h3>
+    <ul class="alert-list" id="detailAlerts"></ul>
+    <p class="hint" id="detailNoAlerts">No alerts were raised in this session.</p>
+  </section>
+</main>
+<script type="module" src="js/pages/history.js"></script>
+</body>
+</html>

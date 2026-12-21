@@ -1,0 +1,16 @@
+{
+  "theme": "system",
+  "posture_sensitivity": "normal",
+  "poor_posture_seconds": 30,
+  "distance_seconds": 20,
+  "cooldown_seconds": 120,
+  "break_interval_minutes": 30,
+  "distance_min_cm": 40,
+  "distance_max_cm": 80,
+  "sound_enabled": true,
+  "notifications_enabled": true,
+  "mirror_preview": true,
+  "camera_device_id": null,
+  "camera_index": 0,
+  "calibration": null
+}

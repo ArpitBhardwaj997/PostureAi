@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+# local user data and downloaded models
+storage/*.json
+storage/*.bak
+storage/*.tmp
+storage/*.corrupt-*
+models/*.task
+web/models/*.task
+.DS_Store

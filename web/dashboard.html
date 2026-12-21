@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Live posture and screen-distance monitoring.">
+<title>Dashboard | PostureAI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5' r='3' fill='%231f5fd1'/%3E%3Cpath d='M12 9v13' stroke='%231f5fd1' stroke-width='2' stroke-dasharray='2 2.5'/%3E%3Cpath d='M6 12h12' stroke='%231f5fd1' stroke-width='2'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('postureai-theme');document.documentElement.dataset.theme=(t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <div class="page-head row spread">
+    <div><h1 style="font-size:1.7rem">Dashboard</h1><p>Live posture and distance monitoring.</p></div>
+    <span class="pill" id="statusPill" role="status">Camera off</span>
+  </div>
+  <div class="dash">
+    <section class="card" aria-label="Camera">
+      <div class="video-wrap mirror" id="videoWrap">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="video-empty" id="videoEmpty"><div><p style="margin:0 0 6px;font-weight:600;color:#dbe5ec">The camera is off</p><p style="margin:0">Press Start monitoring and allow camera access. Sit so both shoulders and ears are in view.</p></div></div>
+      </div>
+      <div class="row controls">
+        <button class="btn primary" id="startBtn" type="button">Start monitoring</button>
+        <button class="btn" id="stopBtn" type="button" disabled>Stop</button>
+        <button class="btn" id="breakBtn" type="button" disabled>I took a break</button>
+      </div>
+      <p class="hint">Keep this tab visible while monitoring. Browsers slow down tabs that are hidden. For monitoring in the background, use the desktop app.</p>
+    </section>
+
+    <aside class="stat-stack" aria-label="Live status">
+      <div class="stat" id="postureCard">
+        <div class="label">Posture</div>
+        <div class="value" id="postureValue">Not monitoring</div>
+        <div id="postureNote" class="hint"></div>
+        <ul class="issues" id="postureIssues"></ul>
+      </div>
+      <div class="stat" id="distanceCard">
+        <div class="label">Screen distance</div>
+        <div class="value" id="distanceValue">Not monitoring</div>
+        <div id="distanceNote" class="hint"></div>
+      </div>
+      <div class="grid cols-2" style="gap:12px">
+        <div class="stat"><div class="label">Session time</div><div class="value num" id="timerValue">00:00:00</div></div>
+        <div class="stat row" style="flex-wrap:nowrap">
+          <div class="ring" id="ring" role="img" aria-label="Good-posture share"><span id="ringValue">n/a</span></div>
+          <div><div class="label">Good-posture share</div><div class="hint" id="indicatorNote">Share of detected time spent in good posture.</div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:14px">
+        <h3>Active alerts</h3>
+        <ul class="alert-list" id="alertList"></ul>
+        <p class="hint" id="alertEmpty">No alerts in this session.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="card" id="summaryCard" hidden style="margin-top:16px">
+    <h2>Session saved</h2>
+    <dl class="kv" id="summaryBody"></dl>
+    <p class="row" style="margin-top:14px"><a class="btn" href="history.html">View history</a><a class="btn" href="analytics.html">See analytics</a></p>
+  </section>
+</main>
+<script type="module" src="js/pages/dashboard.js"></script>
+</body>
+</html>

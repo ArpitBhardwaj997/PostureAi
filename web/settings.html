@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Camera, alerts, distance calibration, theme and your data.">
+<title>Settings | PostureAI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5' r='3' fill='%231f5fd1'/%3E%3Cpath d='M12 9v13' stroke='%231f5fd1' stroke-width='2' stroke-dasharray='2 2.5'/%3E%3Cpath d='M6 12h12' stroke='%231f5fd1' stroke-width='2'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('postureai-theme');document.documentElement.dataset.theme=(t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <div class="page-head"><h1 style="font-size:1.7rem">Settings</h1><p>Saved in this browser on this device.</p></div>
+
+  <form class="card" id="settingsForm" novalidate>
+    <h2>Alerts and display</h2>
+    <div class="form-grid">
+      <div class="field"><label for="posture_sensitivity">Posture sensitivity</label>
+        <select id="posture_sensitivity"><option value="relaxed">Relaxed</option><option value="normal">Normal</option><option value="strict">Strict</option></select>
+        <p class="hint">Strict flags smaller deviations; relaxed allows more movement.</p></div>
+      <div class="field"><label for="poor_posture_seconds">Warn after poor posture for (seconds)</label><input type="number" id="poor_posture_seconds"></div>
+      <div class="field"><label for="distance_seconds">Warn after being too close for (seconds)</label><input type="number" id="distance_seconds"></div>
+      <div class="field"><label for="cooldown_seconds">Wait between repeat alerts (seconds)</label><input type="number" id="cooldown_seconds"></div>
+      <div class="field"><label for="break_interval_minutes">Break reminder every (minutes)</label><input type="number" id="break_interval_minutes"></div>
+      <div class="field"><label for="distance_min_cm">Too close below (cm, needs calibration)</label><input type="number" id="distance_min_cm"></div>
+      <div class="field"><label for="distance_max_cm">Too far above (cm, needs calibration)</label><input type="number" id="distance_max_cm"></div>
+      <div class="field"><label for="theme">Theme</label>
+        <select id="theme"><option value="system">Match my device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+      <div class="field"><label for="camera">Camera</label>
+        <select id="camera"><option value="">Default (front camera)</option></select>
+        <p class="hint"><button class="btn small" id="refreshCameras" type="button">Find cameras</button> Asks for camera permission so device names can be shown.</p></div>
+    </div>
+    <div class="check"><input type="checkbox" id="sound_enabled"><label for="sound_enabled">Play a sound with alerts</label></div>
+    <div class="check"><input type="checkbox" id="notifications_enabled"><label for="notifications_enabled">Show browser notifications (where supported)</label></div>
+    <div class="check"><input type="checkbox" id="mirror_preview"><label for="mirror_preview">Mirror the camera preview</label></div>
+    <button class="btn primary" type="submit">Save settings</button>
+  </form>
+
+  <section class="card">
+    <h2>Distance calibration</h2>
+    <p class="muted">Without calibration PostureAI can only say "too close", "comfortable" or "too far". Calibrate and it can also show an approximate distance in centimetres. A webcam cannot measure distance precisely, so treat the numbers as estimates.</p>
+    <p id="calStatus" class="notice">Not calibrated.</p>
+    <div class="grid cols-2" style="margin-top:14px">
+      <div>
+        <div class="field"><label for="calRef">Distance from your eyes to the screen (cm)</label><input type="number" id="calRef" min="20" max="200" value="60">
+          <p class="hint">Sit in your normal, comfortable position and measure with a ruler or tape. Arm's length is about 50 to 70 cm.</p></div>
+        <div class="row">
+          <button class="btn primary" id="calStart" type="button">Start calibration</button>
+          <button class="btn" id="calCancel" type="button" disabled>Cancel</button>
+          <button class="btn danger" id="calReset" type="button">Remove calibration</button>
+        </div>
+        <p style="margin-top:12px"><progress id="calProgress" max="100" value="0"></progress></p>
+        <p class="hint" id="calMessage">Keep still and look at the screen while the bar fills.</p>
+      </div>
+      <div class="video-wrap mirror" id="calWrap"><video id="calVideo" playsinline muted></video><canvas id="calOverlay"></canvas>
+        <div class="video-empty" id="calEmpty"><p style="margin:0">Camera preview appears here during calibration.</p></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Your data</h2>
+    <p class="muted">Sessions are stored only in this browser. Export a backup, move data between devices, or delete everything.</p>
+    <div class="row">
+      <button class="btn" id="exportAll" type="button">Export all data</button>
+      <label class="btn" for="importFile" style="margin:0">Import JSON</label>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="btn danger" id="deleteAll" type="button">Delete all data</button>
+    </div>
+    <p class="hint" id="deleteConfirm" hidden>This deletes every session and resets your settings. <button class="btn small danger" id="deleteYes" type="button">Yes, delete everything</button> <button class="btn small" id="deleteNo" type="button">Keep my data</button></p>
+  </section>
+</main>
+<script type="module" src="js/pages/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "required": ["schema_version", "id", "source", "started_at", "ended_at", "duration_seconds", "good_seconds",
+               "needs_adjustment_seconds", "poor_seconds", "not_detected_seconds", "distance_warning_count",
+               "break_count", "alert_events"],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1, "maximum": 1 },
+    "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "source": { "type": "string", "enum": ["web", "desktop"] },
+    "started_at": { "type": "string", "minLength": 10, "maxLength": 40 },
+    "ended_at": { "type": ["string", "null"], "maxLength": 40 },
+    "duration_seconds": { "type": "number", "minimum": 0, "maximum": 604800 },
+    "good_seconds": { "type": "number", "minimum": 0, "maximum": 604800 },
+    "needs_adjustment_seconds": { "type": "number", "minimum": 0, "maximum": 604800 },
+    "poor_seconds": { "type": "number", "minimum": 0, "maximum": 604800 },
+    "not_detected_seconds": { "type": "number", "minimum": 0, "maximum": 604800 },
+    "distance_warning_count": { "type": "integer", "minimum": 0, "maximum": 100000 },
+    "break_count": { "type": "integer", "minimum": 0, "maximum": 100000 },
+    "detection_availability": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "posture_indicator": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "alert_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "time", "message"],
+        "properties": {
+          "type": { "type": "string", "enum": ["poor_posture", "distance", "break"] },
+          "time": { "type": "string", "maxLength": 40 },
+          "message": { "type": "string", "maxLength": 300 }
+        }
+      }
+    }
+  }
+}

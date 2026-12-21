@@ -1,0 +1,13 @@
+{
+  "name": "postureai",
+  "private": true,
+  "description": "Dev tooling only. The web app itself has no build step and no runtime dependencies.",
+  "scripts": {
+    "test": "node --test tests/web/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "fake-indexeddb": "6.0.1",
+    "jsdom": "26.1.0"
+  }
+}

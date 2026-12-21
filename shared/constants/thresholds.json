@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "posture": {
+    "min_landmark_visibility": 0.5,
+    "min_shoulder_width": 0.12,
+    "shoulder_tilt_deg": { "good_max": 5, "adjust_max": 10 },
+    "neck_inclination_deg": { "good_max": 15, "adjust_max": 25 },
+    "head_drop_ratio": { "good_min": 0.3, "adjust_min": 0.22 },
+    "torso_inclination_deg": { "good_max": 10, "adjust_max": 20 }
+  },
+  "sensitivity": { "relaxed": 1.25, "normal": 1.0, "strict": 0.8 },
+  "smoothing": { "metric_ema_alpha": 0.3, "label_window_frames": 15, "label_min_fraction": 0.6 },
+  "distance": {
+    "min_face_width": 0.05,
+    "edge_margin": 0.005,
+    "uncalibrated": { "too_close_face_width": 0.34, "too_far_face_width": 0.14 },
+    "calibrated": { "too_close_cm": 40, "too_far_cm": 80 },
+    "default_reference_cm": 60,
+    "calibration_samples": 30,
+    "calibration_max_spread": 0.3
+  },
+  "alerts": { "grace_seconds": 3 },
+  "session": { "max_gap_seconds": 3, "min_valid_seconds_for_indicator": 10, "autosave_seconds": 30 },
+  "device_specific_settings": ["calibration", "camera_device_id", "camera_index"]
+}
